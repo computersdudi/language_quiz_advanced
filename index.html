@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171A4A">
+<title>חידון שפות — למתקדמים מאוד</title>
+<style>
+:root{
+  --navy:#171A4A;--purple:#6338D8;--violet:#8A63F2;--lavender:#E7E2FF;
+  --paper:#FFFFFF;--ink:#202344;--muted:#596080;--green:#176B58;
+  --red:#A52E55;--line:#C9C5E8;--pale:#F2F0FF
+}
+*{box-sizing:border-box}
+body{margin:0;background:#E3E1F4;color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{width:min(100%,580px);margin:auto;padding:18px 16px 30px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:12px;font-weight:800;margin:2px 2px 14px}
+.brand{background:var(--navy);color:#E6DDFF;border-radius:999px;padding:7px 12px}
+.panel{background:var(--paper);border-radius:22px;box-shadow:0 10px 30px #171A4A24;overflow:hidden}
+.hero{background:linear-gradient(135deg,#171A4A,#33217E 65%,#5732B7);color:white;text-align:center;padding:30px 22px 26px}
+.kicker{color:#C9B8FF;font-size:12px;font-weight:900;letter-spacing:1.5px;margin-bottom:12px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.08;margin:0 0 10px}
+.subtitle{color:#F0ECFF;font-size:17px;margin:0}
+.medallion{font-size:36px;margin:16px 0 4px}
+.intro{padding:22px;text-align:center}
+.intro h2{font-size:21px;margin:0 0 9px;color:var(--navy)}
+.intro p{font-size:15px;line-height:1.7;color:var(--muted);margin:0 auto 18px;max-width:410px}
+.pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:21px}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:7px 10px;background:#E9E4FF;color:#352078}
+.primary{border:0;background:var(--purple);color:white;font-weight:900;padding:16px 22px;border-radius:13px;width:100%;font-size:18px;box-shadow:0 4px 0 #3C218E}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #3C218E}
+.footnote{font-size:11px;color:#9292A8;margin:16px 0 0;letter-spacing:.2px}
+.gamehead{padding:18px 20px 14px;background:var(--navy);color:white}
+.game-meta{display:flex;justify-content:space-between;font-size:13px;color:#F0ECFF;margin-bottom:12px}
+.progress{height:8px;background:#FFFFFF38;border-radius:20px;overflow:hidden}
+.progress>span{display:block;height:100%;background:#B9A2FF;width:0;transition:width .25s}
+.questionbody{padding:22px 18px 20px}
+.question-label{color:var(--purple);font-weight:900;font-size:12px;margin-bottom:13px}
+.question{font-size:clamp(21px,5.4vw,26px);font-weight:900;line-height:1.5;text-align:center;color:var(--navy);margin:0 0 23px}
+.prompt{text-align:center;font-size:14px;color:var(--muted);margin:0 0 12px}
+.answers{display:grid;gap:10px}
+.answer{border:1.7px solid var(--line);background:white;border-radius:13px;padding:14px 15px;text-align:right;color:var(--ink);font-weight:800;font-size:16px;min-height:54px;transition:background .15s,border-color .15s}
+.answer:hover{border-color:var(--purple);background:#F5F2FF}
+.answer.correct{background:#E1F2EC;border-color:var(--green);color:#145B4B}
+.answer.wrong{background:#FBE8EF;border-color:var(--red);color:#8E2347}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:16px;border-radius:14px;padding:15px;background:var(--pale);border:1px solid #D8D0FF}
+.feedback.show{display:block}
+.feedback-title{font-size:17px;font-weight:900;margin-bottom:7px;color:var(--navy)}
+.good{color:var(--green)}.bad{color:var(--red)}
+.attribution{font-weight:900;font-size:16px;color:var(--navy);margin-bottom:7px}
+.fact{font-size:14px;line-height:1.7;color:#3D4268}
+.next{margin-top:14px}
+.secondary{border:1.7px solid var(--purple);background:transparent;color:var(--navy);font-weight:900;border-radius:12px;padding:13px 18px;width:100%;font-size:16px}
+.secondary:hover{background:#F0ECFF}
+.result{padding:26px 22px;text-align:center}
+.cup{font-size:52px}
+.result h2{font-size:29px;color:var(--navy);margin:8px 0}
+.score{font-size:48px;color:var(--purple);font-weight:900;margin:8px 0 0}
+.percent{font-size:15px;color:var(--muted);margin:0 0 15px}
+.result-message{font-size:18px;font-weight:900;color:var(--navy);line-height:1.5;margin:10px auto 18px}
+.result-note{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.actions{display:grid;gap:10px}
+.hidden{display:none!important}
+@media(min-width:520px){.app{padding-top:30px}.hero{padding-top:38px}.intro{padding:27px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline"><span class="brand">THE BIG QUIZ</span><span>מהדורה משפחתית · אתגר</span></div>
+
+  <section class="panel" id="welcome">
+    <header class="hero">
+      <div class="kicker">למי שכבר מכיר את עולם השפות</div>
+      <h1>חידון שפות</h1>
+      <p class="subtitle">למתקדמים מאוד · 15 שפות, 15 אתגרים</p>
+      <div class="medallion">🌍　🧠　💬</div>
+    </header>
+    <div class="intro">
+      <h2>עד כמה אתם באמת מכירים את שפות העולם?</h2>
+      <p>חמש־עשרה שאלות על שפות מפתיעות, כתבים יוצאי דופן ותופעות לשוניות שלא פוגשים בכל יום. מוכנים לאתגר?</p>
+      <div class="pills">
+        <span class="pill">15 שאלות</span>
+        <span class="pill">4 אפשרויות</span>
+        <span class="pill">רמת אתגר גבוהה</span>
+      </div>
+      <button class="primary" id="start">Let’s go!</button>
+      <p class="footnote">Created by ChatGPT &amp; D.Netzer</p>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <header class="gamehead">
+      <div class="game-meta"><span id="counter"></span><span id="score-live">ניקוד: 0</span></div>
+      <div class="progress"><span id="progress"></span></div>
+    </header>
+    <div class="questionbody">
+      <div class="question-label">חידון שפות · למתקדמים מאוד</div>
+      <p class="question" id="question"></p>
+      <p class="prompt">בחרו את התשובה הנכונה:</p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="attribution" id="attribution"></div>
+        <div class="fact" id="fact"></div>
+        <div class="next"><button class="secondary" id="next">לשאלה הבאה ←</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <div class="result">
+      <div class="cup" id="result-icon">🏆</div>
+      <div class="kicker" style="color:var(--purple)">סוף החידון</div>
+      <h2>כל הכבוד!</h2>
+      <div class="score" id="final-score"></div>
+      <div class="percent" id="final-percent"></div>
+      <div class="result-message" id="result-message"></div>
+      <div class="result-note">התוצאה אישית ואנונימית. אפשר לצלם את המסך ולשתף בקבוצה המשפחתית.</div>
+      <div class="actions">
+        <button class="secondary" id="again">לשחק שוב</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    question: "באיזו מהשפות הבאות אין הבחנה דקדוקית בין זכר לנקבה?",
+    answer: "פרסית",
+    options: ["פרסית", "אמהרית", "אורדו", "יורובה"],
+    fact: "בפרסית אין הבחנה דקדוקית בין זכר לנקבה. תופעה דומה קיימת גם בטורקית, בפינית ובהונגרית."
+  },
+  {
+    question: "איזו שפה התפתחה מניבים של הולנדית שהובאו לדרום אפריקה במאה ה־17, ובהמשך הושפעה גם משפות מקומיות?",
+    answer: "אפריקנס",
+    options: ["אפריקנס", "אורדו", "אמהרית", "אינדונזית"],
+    fact: "אפריקנס התפתחה מניבים של הולנדית שהובאו לדרום אפריקה במאה ה־17, תוך השפעה של שפות מקומיות ושפות נוספות שדוברו באזור."
+  },
+  {
+    question: "באיזו שפה שמית הכתב נע משמאל לימין, והסימנים בו מייצגים הברות ולא אותיות עיצור רגילות בלבד?",
+    answer: "אמהרית",
+    options: ["אמהרית", "אורדו", "ערבית", "פרסית"],
+    fact: "אמהרית היא שפה שמית הנכתבת משמאל לימין. הכתב שלה הוא כתב הברתי: שינוי צורת הסימן משנה את התנועה הנלווית לעיצור."
+  },
+  {
+    question: "דוברי איזו שפה נוהגים להשתמש בכיוונים מוחלטים כמו צפון ודרום במקום במונחים יחסיים כמו ימין ושמאל?",
+    answer: "גוגו ימידהיר",
+    options: ["גוגו ימידהיר", "טויוקה", "קוסה", "סילבו גומרה"],
+    fact: "בשפת גוגו ימידהיר שבאוסטרליה משתמשים בכיוונים מוחלטים. כך אפשר לומר, למשל, שיש נמלה על 'הרגל הדרום־מזרחית' של אדם."
+  },
+  {
+    question: "באיזו שפה מדרום אפריקה קיימים עיצורים שנוצרים באמצעות ציקצוקי לשון?",
+    answer: "קוסה",
+    options: ["קוסה", "אפריקנס", "אמהרית", "יורובה"],
+    fact: "בשפת הקוסה (Xhosa) יש עיצורים שנוצרים באמצעות ציקצוקי לשון, בדומה לשפת הזולו."
+  },
+  {
+    question: "באיזו שפה יכולה אותה הברה, כמו 'מא', לקבל משמעויות שונות בהתאם לגובה הצליל שבו הוגים אותה?",
+    answer: "סינית מנדרינית",
+    options: ["סינית מנדרינית", "יפנית", "קוריאנית", "תאילנדית"],
+    fact: "במנדרינית הטון הוא חלק מהמשמעות: ההברה ma יכולה לציין, בין היתר, אמא, סוס, קנבוס או לגעור — בהתאם לטון."
+  },
+  {
+    question: "האלפבית של איזו שפה נוצר ביוזמת מלך, כדי להקל על אנשים פשוטים ללמוד לקרוא, וצורות העיצורים בו משקפות את איברי הדיבור?",
+    answer: "קוריאנית",
+    options: ["קוריאנית", "אמהרית", "יפנית", "תאילנדית"],
+    fact: "האלפבית הקוריאני נוצר ביוזמת המלך סֶג'וֹנְג בשנת 1443 ופורסם בשנת 1446. צורות העיצורים משקפות את מיקום הלשון ואיברי הדיבור בזמן ההגייה."
+  },
+  {
+    question: "איזו שפה חולקת בסיס דיבורי משותף עם הינדית, אך נכתבת בכתב ערבי־פרסי מימין לשמאל?",
+    answer: "אורדו",
+    options: ["אורדו", "פרסית", "אמהרית", "אינדונזית"],
+    fact: "אורדו חולקת בסיס דיבורי משותף עם הינדית, אך הכתב שונה: הינדית נכתבת בדוונגרי משמאל לימין, ואורדו בכתב ערבי־פרסי מימין לשמאל."
+  },
+  {
+    question: "באיים הקנריים קיימת שיטת תקשורת המבוססת על שריקות המייצגות את צלילי הספרדית. איך היא נקראת?",
+    answer: "סילבו גומרה",
+    options: ["סילבו גומרה", "גוגו ימידהיר", "טויוקה", "קוסה"],
+    fact: "סילבו גומרה היא שיטת תקשורת בשריקות המבוססת על צלילי הספרדית המדוברת. אפשר להעביר באמצעותה מסרים למרחקים של קילומטרים בין הרים."
+  },
+  {
+    question: "באיזו שפה צורת הפועל מחייבת את הדובר לציין אם המידע נודע לו בראייה, בשמיעה, בהסקה או מפי אחרים?",
+    answer: "טויוקה",
+    options: ["טויוקה", "יורובה", "גוגו ימידהיר", "אפריקנס"],
+    fact: "בטויוקה, שפה מאזור האמזונס, סיומות הפועל מציינות את מקור המידע — למשל ראייה, שמיעה, הסקה או מידע שהתקבל מאחרים."
+  },
+  {
+    question: "באיזו שפה גובה הצליל שבו הוגים הברה עשוי לשנות את משמעות המילה, ולכן סימני הטון בכתיבה חשובים במיוחד?",
+    answer: "יורובה",
+    options: ["יורובה", "אפריקנס", "אורדו", "גוגו ימידהיר"],
+    fact: "ביורובה, שפה המדוברת בניגריה, הטון הוא מרכיב משמעותי. גובה הצליל עשוי לשנות את משמעות המילה, וסימני הטון בכתיבה מסייעים להבנה ולהגייה."
+  },
+  {
+    question: "באיזו שפה משתמשים במילות ספירה שונות לפי סוג החפץ — למשל חפצים ארוכים ודקים, חפצים שטוחים או בעלי חיים?",
+    answer: "יפנית",
+    options: ["יפנית", "סינית מנדרינית", "קוריאנית", "תאילנדית"],
+    fact: "ביפנית משתמשים במילות ספירה מיוחדות, או מונים, בהתאם לסוג הדבר שסופרים: מונה אחד לחפצים ארוכים ודקים, אחר לחפצים שטוחים ואחר לבעלי חיים."
+  },
+  {
+    question: "באיזו שפה יש שתי מילים שונות ל'אנחנו': אחת כוללת את האדם שאליו מדברים, ואחת אינה כוללת אותו?",
+    answer: "אינדונזית",
+    options: ["אינדונזית", "אפריקנס", "פרסית", "טורקית"],
+    fact: "באינדונזית kita פירושה 'אנחנו' כולל האדם שאליו מדברים, ואילו kami פירושה 'אנחנו' בלעדיו. בנוסף, צורת הפועל אינה משתנה כדי לציין עבר, הווה או עתיד."
+  },
+  {
+    question: "באיזו שפה קיימת 'הרמוניית תנועות', כך שהתנועה בסיומת משתנה בהתאם לתנועה האחרונה במילה?",
+    answer: "טורקית",
+    options: ["טורקית", "פרסית", "אינדונזית", "אפריקנס"],
+    fact: "בטורקית התנועה בסיומת מתאימה לתנועה האחרונה במילה. למשל, רבים של kitap (ספר) הוא kitaplar, ואילו רבים של ev (בית) הוא evler."
+  },
+  {
+    question: "באיזו שפה הרווחים בכתיבה בדרך כלל אינם מפרידים בין מילה למילה, אלא בין קבוצות מילים או חלקי משפט?",
+    answer: "תאילנדית",
+    options: ["תאילנדית", "סינית מנדרינית", "יפנית", "קוריאנית"],
+    fact: "בתאילנדית בדרך כלל אין רווחים בין המילים. הרווחים מופיעים לרוב בין קבוצות מילים או חלקי משפט, ולכן הקורא צריך לזהות היכן מילה אחת מסתיימת והבאה מתחילה."
+  }
+];
+
+let order = [], index = 0, score = 0, answered = false;
+const $ = id => document.getElementById(id);
+
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function start() {
+  order = shuffle(QUESTIONS);
+  index = 0;
+  score = 0;
+  $("welcome").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = order[index];
+  $("counter").textContent = `שאלה ${index + 1} מתוך ${order.length}`;
+  $("score-live").textContent = `ניקוד: ${score}`;
+  $("progress").style.width = `${index / order.length * 100}%`;
+  $("question").textContent = q.question;
+  $("feedback").classList.remove("show");
+  $("answers").innerHTML = "";
+
+  shuffle(q.options).forEach(option => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+    button.textContent = option;
+    button.addEventListener("click", () => chooseAnswer(button, option, q));
+    $("answers").appendChild(button);
+  });
+
+  $("next").textContent = index === order.length - 1 ? "לתוצאות ←" : "לשאלה הבאה ←";
+}
+
+function chooseAnswer(button, choice, q) {
+  if (answered) return;
+  answered = true;
+  const correct = choice === q.answer;
+  if (correct) score++;
+
+  [...$("answers").children].forEach(item => {
+    item.disabled = true;
+    if (item.textContent === q.answer) item.classList.add("correct");
+  });
+  if (!correct) button.classList.add("wrong");
+
+  $("score-live").textContent = `ניקוד: ${score}`;
+  $("feedback-title").textContent = correct ? "בול! תשובה נכונה 🎉" : "לא הפעם…";
+  $("feedback-title").className = "feedback-title " + (correct ? "good" : "bad");
+  $("attribution").textContent = `התשובה הנכונה: ${q.answer}`;
+  $("fact").textContent = q.fact;
+  $("feedback").classList.add("show");
+  $("progress").style.width = `${(index + 1) / order.length * 100}%`;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  index++;
+  if (index < order.length) renderQuestion();
+  else finishQuiz();
+}
+
+function finishQuiz() {
+  $("game").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  const percent = Math.round(score / QUESTIONS.length * 100);
+  let message, icon;
+
+  if (score === 15) {
+    message = "מדהים! אתם מאסטרים אמיתיים של שפות העולם. 🌍";
+    icon = "👑";
+  } else if (score >= 12) {
+    message = "תוצאה יוצאת מן הכלל! ידע לשוני מרשים במיוחד.";
+    icon = "🏆";
+  } else if (score >= 9) {
+    message = "מרשים מאוד! אתם בהחלט שולטים בפרטים הקטנים.";
+    icon = "🎓";
+  } else if (score >= 6) {
+    message = "יפה מאוד! זה היה אתגר לא פשוט, ויש לכם בסיס מצוין.";
+    icon = "🌍";
+  } else {
+    message = "הפעם השפות ניצחו… אבל עכשיו אתם מכירים 15 עובדות חדשות. נסו שוב!";
+    icon = "😄";
+  }
+
+  $("final-score").textContent = `${score} / ${QUESTIONS.length}`;
+  $("final-percent").textContent = `${percent}% הצלחה`;
+  $("result-message").textContent = message;
+  $("result-icon").textContent = icon;
+}
+
+$("start").addEventListener("click", start);
+$("again").addEventListener("click", start);
+$("next").addEventListener("click", nextQuestion);
+</script>
+</body>
+</html>
